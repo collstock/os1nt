@@ -255,6 +255,7 @@ Add the full post as an HTML page in `blog/`, using relative paths to shared ass
 - `<h2>` title (searchable)
 - `.post-meta` (date, read time, author)
 - `.card-body` (two or three introductory paragraphs)
+- A `.preview-image` figure with a square thumbnail and any required visible attribution
 - `.tag-list` (topic tags)
 - A `.read-more` link to the full post; search loads the full page's `.post-card .card-body` over HTTP.
 

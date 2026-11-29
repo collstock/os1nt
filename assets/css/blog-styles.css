@@ -13,6 +13,11 @@
 .tag-list{ display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 0; padding-left:12px; }
 .post-card .tag-list .chip{ padding:4px 8px; margin:0; font-size:12px; }
 .post-card p{ line-height:1.6; padding-left:12px; padding-right:12px; }
+.post-preview{ display:flow-root; }
+.post-card .preview-image{ float:right; width:clamp(80px, 17vw, 144px); margin:1em 12px 8px; }
+.post-card .preview-image img{ width:100%; max-width:100%; aspect-ratio:1; object-fit:cover; margin:0; }
+.post-card .preview-image figcaption{ font-size:11px; font-style:normal; }
+.preview-image figcaption a{ text-decoration:underline; }
 .blog-feed{ display:flex; flex-direction:column; gap:var(--gap); }
 .post-card img{ width:100%; border-radius:12px; margin:12px 0; border:1px solid var(--border); }
 .post-card figure img{ max-width:min(100%, 520px); }
