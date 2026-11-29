@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overpass Turbo: finding geolocation clues in OpenStreetMap — OS1NT R3P0</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/blog-styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="home" href="../index.html" aria-label="Back to OSINT links">
+        <span aria-hidden="true">🏠</span>
+      </a>
+      <div class="brand">
+        <img src="../assets/images/logo.png" alt="OS1NT R3P0 Logo" class="brand-mark" />
+        <div class="brand-text">
+          <h1>OS1NT R3P0</h1>
+          <p>Field Notes &amp; Stories</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <a class="btn" href="../blog.html">Back to blog</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card post-card">
+      <div class="card-head">
+        <div class="card-title">
+          <h2>Overpass Turbo: finding geolocation clues in OpenStreetMap</h2>
+          <div class="post-meta">
+            <span>Published 29 November 2026</span>
+            <span>4 min read</span>
+            <span>By OS1NT R3P0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <p>Overpass Turbo lets investigators query OpenStreetMap for mapped features such as cafés, bus stops, bridges, and landmarks. Combining these clues can help narrow a search area when a photograph or video contains recognizable features but no obvious location.</p>
+
+        <p>This guide walks through a small-area query, explains how to interpret the results, and outlines the checks needed before treating a candidate location as a match.</p>
+
+        <h3>From visual clues to map features</h3>
+        <p>Start by listing observable clues separately from assumptions. A street scene might show a café, a bus stop, a distinctive road junction, and a building with a particular roofline. Language or road signs may suggest a region, but one clue rarely identifies a location on its own.</p>
+        <p><a href="https://overpass-turbo.eu/" target="_blank" rel="noopener noreferrer">Overpass Turbo</a> is a browser-based interface for querying OpenStreetMap through the Overpass API. OpenStreetMap describes features with tags: for example, <code>amenity=cafe</code> and <code>highway=bus_stop</code>. A query can retrieve mapped objects with those tags within a chosen area.</p>
+
+        <h3>Example: parks near hotels and fountains</h3>
+        <p>Suppose a hotel is located near a park and a fountain, and you want to find similar arrangements in a given area. In Overpass Turbo, move and zoom the map to that area, paste the following query into the editor, and select <b>Run</b>:</p>
+
+        <pre class="code"><code>
+nwr["leisure"="park"]({{bbox}})->.parks;
+nwr["tourism"="hotel"]({{bbox}})->.hotels;
+nwr["amenity"="fountain"]({{bbox}})->.fountains;
+
+nwr.parks(around.hotels:100)->.parks_near_hotels;
+nwr.parks_near_hotels(around.fountains:100)->.matching_parks;
+
+nwr.hotels(around.matching_parks:100)->.matching_hotels;
+nwr.fountains(around.matching_parks:100)->.matching_fountains;
+
+(
+  .matching_parks;
+  .matching_hotels;
+  .matching_fountains;
+);
+out body;
+>;
+out skel qt;
+</code></pre>
+
+  
+        <figure>
+          <img src="../blogres/overpass_turbo.jpg" alt="Overpass Turbo showing a query for parks near hotels and fountains alongside map results" />
+          <figcaption class="muted">Example OverPass Turbo query</figcaption>
+        </figure>
+
+        <p><code>{{bbox}}</code> is an Overpass Turbo shortcut for the current map viewport. <code>nwr</code> searches nodes, ways, and relations; the two statements return both feature types. <code>out center</code> includes coordinates for nodes and a bounding-box center for ways and relations, so those markers are not necessarily entrances or precise feature locations.</p>
+        <p>The query does not automatically pair hotels and nearby parks or fountains: you need to compare the returned markers and their tags on the map yourself. Zoom further in or move the map and rerun the query to change the search area. Start small to reduce noise and avoid unnecessarily heavy requests to public servers.</p>
+
+        <h3>Investigate candidate locations</h3>
+        <ol>
+          <li>Inspect clusters where both kinds of feature appear and open individual results to review their tags.</li>
+          <li>Compare the surrounding road layout, building shapes, and other visible landmarks with the source image.</li>
+          <li>Check independent sources such as dated street-level imagery, satellite imagery, or local maps. Consider camera angle and when each source was recorded.</li>
+          <li>Record the query, search area, access date, candidate locations, supporting evidence, and contradictions so another analyst can reproduce the work.</li>
+        </ol>
+        <p>Adjust the tags to suit the evidence: a bridge or railway station may be a more distinctive starting point than a café. The <a href="https://wiki.openstreetmap.org/wiki/Map_features" target="_blank" rel="noopener noreferrer">OpenStreetMap map features reference</a> helps identify relevant tags, and the <a href="https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL" target="_blank" rel="noopener noreferrer">Overpass QL documentation</a> explains the query language.</p>
+
+        <h3>Limitations and responsible use</h3>
+        <p>OpenStreetMap is community-maintained: coverage, tags, and positions can be incomplete, inconsistent, or out of date. A missing result does not prove a feature is absent, and a returned result does not prove it existed when the image was captured. A timeout or server error is not an empty result; reduce the search area and try again.</p>
+        <p>Treat results as leads, not proof. Verify with independent, time-appropriate evidence, avoid exposing private individuals or sensitive information, and follow applicable privacy rules. When publishing maps or data, provide attribution and check the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap license requirements</a>.</p>
+
+        <div class="tag-list" aria-label="Tags">
+          <span class="chip"><b>OSINT</b></span>
+          <span class="chip"><b>Geolocation</b></span>
+          <span class="chip"><b>OpenStreetMap</b></span>
+          <span class="chip"><b>Overpass Turbo</b></span>
+          <span class="chip"><b>Tradecraft</b></span>
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <span class="muted">© OS1NT • Field Notes</span>
+    </footer>
+  </main>
+</body>
+</html>
