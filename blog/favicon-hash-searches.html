@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Favicon hash searches: finding related infrastructure fast — OS1NT R3P0</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/blog-styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="home" href="../index.html" aria-label="Back to OSINT links">
+        <span aria-hidden="true">🏠</span>
+      </a>
+      <div class="brand">
+        <img src="../assets/images/logo.png" alt="OS1NT R3P0 Logo" class="brand-mark" />
+        <div class="brand-text">
+          <h1>OS1NT R3P0</h1>
+          <p>Field Notes &amp; Stories</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <a class="btn" href="../blog.html">Back to blog</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+      <!-- NEW POST: FAVICON SEARCHES -->
+      <article class="card post-card">
+        <div class="card-head">
+          <div class="card-title">
+            <h2>Favicon hash searches: finding related infrastructure fast</h2>
+            <div class="post-meta">
+              <span>Published 23 December 2025</span>
+              <span>10 min read</span>
+              <span>By OS1NT R3P0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p>Favicon searches allow OSINT analysts to identify servers that share the same website icon, even when domains, IP addresses, or hosting providers change. By hashing a favicon and querying platforms such as Shodan, analysts can uncover related infrastructure, shadow environments, and reused panels.</p>
+
+          <figure>
+            <img src="../blogres/Favicon.png" alt="Example favicon used for hash searches" />
+            <figcaption class="muted">Example favicon used to generate a MurmurHash3 fingerprint for search.</figcaption>
+          </figure>
+
+          <h3>Why favicon searches matter</h3>
+          <p>Favicons are rarely treated as sensitive assets. Organizations often reuse the same icon across production systems, staging environments, and administrative interfaces. While DNS records and IP addresses change frequently, favicons often remain static, making them a reliable pivot point.</p>
+
+
+          <h3>How favicon hashing works</h3>
+          <p>The process is straightforward. First, collect the favicon file—commonly located at <code>/favicon.ico</code>.</p>
+          <p>Next, generate a hash of the file contents. Shodan indexes favicons using a MurmurHash3 (mmh3) value derived from the favicon bytes. You can use tools like <a href="https://faviconhasher.codejavu.tech/" target="_blank" rel="noopener noreferrer">Favicon Hasher</a> to generate the mmh3 hash.</p>
+          <p>Finally, search that hash to identify other hosts serving the same icon.</p>
+
+          <div class="code">
+http.favicon.hash:123456789
+          </div>
+
+          <figure>
+            <img src="../blogres/shodan_favicon_search.png" alt="Shodan favicon hash search results" />
+            <figcaption class="muted">Shodan results for a favicon hash query showing matched hosts and metadata.</figcaption>
+          </figure>
+
+          <h3>Refining searches in Shodan</h3>
+          <p>Analysts can combine favicon hashes with additional filters to reduce noise and prioritize results.</p>
+
+          <div class="code">
+http.favicon.hash:123456789 country:DE<br>
+http.favicon.hash:123456789 org:"Example Corp"<br>
+http.favicon.hash:123456789 port:443
+          </div>
+
+          <h3>Practical OSINT use cases</h3>
+          <p><b>Attack surface mapping:</b> Starting from a single known website, favicon searches often reveal staging servers, legacy portals, and exposed administrative interfaces that do not appear in DNS inventories.</p>
+
+          <p><b>Phishing and fraud investigations:</b> Phishing kits frequently reuse icons and web templates. A favicon hash can link multiple domains and hosting providers back to the same campaign.</p>
+
+          <p><b>Incident response scoping:</b> When responders identify one exposed system, favicon searches help determine whether other internet-facing systems share the same interface and may require remediation.</p>
+
+          <h3>Limitations to keep in mind</h3>
+          <p>Favicon searches can produce false positives, particularly when vendors ship default icons with widely deployed products. Adversaries can also change favicons easily. Analysts should always validate results using supporting indicators such as TLS certificates, HTML titles, response headers, and hosting patterns.</p>
+
+          <div class="tag-list" aria-label="Tags">
+            <span class="chip"><b>OSINT</b></span>
+            <span class="chip"><b>Infrastructure</b></span>
+            <span class="chip"><b>Shodan</b></span>
+            <span class="chip"><b>Tradecraft</b></span>
+          </div>
+
+        </div>
+      </article>
+
+    <footer class="footer">
+      <span class="muted">© OS1NT • Field Notes</span>
+    </footer>
+  </main>
+</body>
+</html>
