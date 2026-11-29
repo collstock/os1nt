@@ -1,21 +1,3 @@
-function updateItemCount() {
-  const layoutSection = document.querySelector('.layout');
-  const items = layoutSection ? layoutSection.querySelectorAll('li.item') : [];
-  const count = items.length;
-  const countElement = document.getElementById('item-count');
-  if (countElement) {
-    countElement.textContent = count;
-  }
-}
-
-updateItemCount();
-
-const observer = new MutationObserver(updateItemCount);
-const layoutSection = document.querySelector('.layout');
-if (layoutSection) {
-  observer.observe(layoutSection, { childList: true, subtree: true });
-}
-
 const toggleAllBtn = document.getElementById('toggle-all');
 if (toggleAllBtn) {
   toggleAllBtn.addEventListener('click', () => {
@@ -55,10 +37,6 @@ if (toggleAllBtn) {
     searchInput.focus();
     // Trigger input event for search filtering
     searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-    // Also directly call the filter if it's available
-    if (window.applyOsintFilter) {
-      window.applyOsintFilter('');
-    }
   });
 
   updateClear();

@@ -193,7 +193,7 @@
     const allCards = [];
     containers.forEach(container => {
       if (container) {
-        allCards.push(...container.querySelectorAll("section.card"));
+        allCards.push(...container.querySelectorAll(":scope > section.card"));
       }
     });
     
@@ -245,8 +245,6 @@
 
   const initSearch = () => {
     if (!searchInput) return;
-    // Make applyFilter available globally so other scripts can trigger it
-    window.applyOsintFilter = applyFilter;
     searchInput.addEventListener("input", () => applyFilter(searchInput.value));
   };
 
@@ -287,9 +285,8 @@
       });
     }
 
-    const total = cats.reduce((acc, c) => acc + countItems(c), 0);
-    setCount(total);
     initSearch();
+    applyFilter(searchInput ? searchInput.value : "");
   };
 
   const showError = (msg) => {
