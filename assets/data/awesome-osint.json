@@ -7002,6 +7002,11 @@
               "description": "Geospatial Research and Mapping Tools / Maps & GIS resource"
             },
             {
+              "name": "Bellingcat OpenStreetMap Search",
+              "url": "https://osm-search.bellingcat.com/",
+              "description": "Search OpenStreetMap data by location and feature type"
+            },
+            {
               "name": "Bing Maps",
               "url": "http://www.bing.com/maps",
               "description": ""
@@ -7115,6 +7120,11 @@
               "name": "Open Street Map",
               "url": "http://www.openstreetmap.org/",
               "description": ""
+            },
+            {
+              "name": "Overpass Turbo",
+              "url": "https://overpass-turbo.eu/",
+              "description": "Query and explore OpenStreetMap data on a map"
             },
             {
               "name": "Perry Castaneda Library",
