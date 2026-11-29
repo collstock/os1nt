@@ -41,16 +41,16 @@
       </div>
 
       <div class="card-body">
-        <p>Overpass Turbo lets investigators query OpenStreetMap for mapped features such as cafés, bus stops, bridges, and landmarks. Combining these clues can help narrow a search area when a photograph or video contains recognizable features but no obvious location.</p>
+        <p>Overpass Turbo lets you query OpenStreetMap for mapped features such as hotels, cafés, bus stops, bridges, and landmarks - any entity that can be added to the map. Combining these clues can help narrow a search area when a photograph or video contains recognizable features but no obvious location.</p>
 
-        <p>This guide walks through a small-area query, explains how to interpret the results, and outlines the checks needed before treating a candidate location as a match.</p>
+        <p>This guide walks you through a small-area query, explains how to interpret the results, and outlines the checks required before treating a location as a match.</p>
 
         <h3>From visual clues to map features</h3>
-        <p>Start by listing observable clues separately from assumptions. A street scene might show a café, a bus stop, a distinctive road junction, and a building with a particular roofline. Language or road signs may suggest a region, but one clue rarely identifies a location on its own.</p>
+        <p>Start by listing observable clues separately from assumptions. A street scene might show a café, a park, a hotel, a mall, a bus stop, a distinctive road junction, or a building with a particular roofline. Language or road signs may suggest a region, but one clue rarely identifies a location on its own. Adding these clues, however, can help build a more complete picture of the area and guide your search on the map.</p>
         <p><a href="https://overpass-turbo.eu/" target="_blank" rel="noopener noreferrer">Overpass Turbo</a> is a browser-based interface for querying OpenStreetMap through the Overpass API. OpenStreetMap describes features with tags: for example, <code>amenity=cafe</code> and <code>highway=bus_stop</code>. A query can retrieve mapped objects with those tags within a chosen area.</p>
 
-        <h3>Example: parks near hotels and fountains</h3>
-        <p>Suppose a hotel is located near a park and a fountain, and you want to find similar arrangements in a given area. In Overpass Turbo, move and zoom the map to that area, paste the following query into the editor, and select <b>Run</b>:</p>
+        <h3>Example: hotels near parks and fountains</h3>
+        <p>Suppose you want to identify a location where a hotel is located near a park and a fountain, and you want to find similar arrangements in a given area. Using Overpass Turbo, you can build your query visually and spatially. This example shows you a simple search for a hotel with a park and a fountain nearby (within 100 meters). In Overpass Turbo, move and zoom the map to the area of interest, and paste the following query into the editor, and select <b>Run</b>:</p>
 
         <pre class="code"><code>
 nwr["leisure"="park"]({{bbox}})->.parks;
@@ -79,12 +79,12 @@ out skel qt;
           <figcaption class="muted">Example OverPass Turbo query</figcaption>
         </figure>
 
-        <p><code>{{bbox}}</code> is an Overpass Turbo shortcut for the current map viewport. <code>nwr</code> searches nodes, ways, and relations; the two statements return both feature types. <code>out center</code> includes coordinates for nodes and a bounding-box center for ways and relations, so those markers are not necessarily entrances or precise feature locations.</p>
+        <p><code>{{bbox}}</code> is an Overpass Turbo shortcut for the current map view. <code>nwr</code> searches nodes, ways, and relations; the two statements return both feature types. <code>out center</code> includes coordinates for nodes and a bounding-box center for ways and relations, so those markers are not necessarily entrances or precise feature locations.</p>
         <p>The query does not automatically pair hotels and nearby parks or fountains: you need to compare the returned markers and their tags on the map yourself. Zoom further in or move the map and rerun the query to change the search area. Start small to reduce noise and avoid unnecessarily heavy requests to public servers.</p>
 
-        <h3>Investigate candidate locations</h3>
+        <h3>Investigate potential locations</h3>
         <ol>
-          <li>Inspect clusters where both kinds of feature appear and open individual results to review their tags.</li>
+          <li>Inspect locations where all matching features of interest appear and open individual results to review their tags.</li>
           <li>Compare the surrounding road layout, building shapes, and other visible landmarks with the source image.</li>
           <li>Check independent sources such as dated street-level imagery, satellite imagery, or local maps. Consider camera angle and when each source was recorded.</li>
           <li>Record the query, search area, access date, candidate locations, supporting evidence, and contradictions so another analyst can reproduce the work.</li>
