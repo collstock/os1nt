@@ -5450,9 +5450,9 @@
               "description": ""
             },
             {
-              "name": "User Search",
-              "url": "http://www.usersearch.org/",
-              "description": "Find someone by username, email, phone number or picture across Social Networks, Dating Sites, Forums, Crypto Forums, Chat Sites and Blog…"
+              "name": "UserSearch",
+              "url": "https://usersearch.com/",
+              "description": "Research usernames, email addresses and phone numbers across public sources and integrated premium data in one platform. Some username searches need no account; full access requires an account and premium data is paid."
             },
             {
               "name": "User Searcher",
@@ -5463,11 +5463,6 @@
               "name": "user-scanner",
               "url": "https://github.com/kaifcodec/user-scanner.git",
               "description": "Check a username's presence across dev/social/gaming/creator site"
-            },
-            {
-              "name": "UserSearch.org",
-              "url": "https://usersearch.org/",
-              "description": ""
             },
             {
               "name": "WhatsMyName",
